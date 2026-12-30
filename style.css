@@ -386,3 +386,11 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 860px) {
   .menu-toggle { display: inline-flex; margin-left: auto; }
 }
+.orbit-chip {
+  z-index: 5;
+}
+
+.chip-2 {
+  bottom: 14px;
+  left: -34px;
+}
