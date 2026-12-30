@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logeshwari Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="beam"></div>
+    <div class="blob blob-gold"></div>
+    <div class="blob blob-emerald"></div>
+    <div class="blob blob-violet"></div>
+    <div class="grid-veil"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <nav class="nav-links" id="nav-links">
+      <a href="#about" class="active">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact" class="nav-pill">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <main class="container page-main">
+    <!-- HERO / ABOUT -->
+    <section class="content-section hero-section" id="about">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            Open to Full Stack &amp; Software Roles
+          </div>
+          <p class="eyebrow">00 / ABOUT ME</p>
+          <h1 class="section-title">
+            <span id="name-typed">Hi, I&apos;m Logeshwari S</span><span class="type-caret name-caret">|</span>
+          </h1>
+          <p class="hero-role">
+            <span id="role-typed">Frontend Developer</span><span class="type-caret">|</span>
+          </p>
+          <h2 class="hero-subhead">
+            Building thoughtful digital experiences from backend logic to pixel-accurate UI.
+          </h2>
+          <p class="section-lead">
+            I am pursuing my B.E. in Computer Science and Engineering at <strong>PSR Engineering College</strong>
+            (graduating 2027, CGPA <strong>8.414</strong>). My focus lies in bridging clean, responsive frontend
+            interfaces with reliable backend services, machine learning workflows, and relational databases.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-solid">
+              <span>Explore My Work</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#education" class="btn-outline">
+              <span>Education &amp; Journey</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="profile-stage">
+            <div class="profile-ring accent-gold">
+              <div class="profile-avatar">
+                <img
+                  src="Profile1.jpeg"
+                  alt="Logeshwari S"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback" style="display:none;">LS</span>
+              </div>
+            </div>
+            <div class="orbit-chip chip-1 accent-emerald">
+              <i class="fa-solid fa-graduation-cap"></i> CGPA 8.414
+            </div>
+            <div class="orbit-chip chip-2 accent-violet">
+              <i class="fa-solid fa-code"></i> Class of 2027
+            </div>
+            <div class="orbit-chip chip-3 accent-cyan">
+              <i class="fa-solid fa-database"></i> HTML/CSS &middot; JS &middot; MySQL
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <article class="stat-tile accent-gold">
+          <span class="stat-num" data-target="8.414" data-decimals="3">8.414</span>
+          <span class="stat-desc">CSE CGPA</span>
+        </article>
+        <article class="stat-tile accent-emerald">
+          <span class="stat-num" data-target="2" data-decimals="0">2</span>
+          <span class="stat-desc">Internships</span>
+        </article>
+        <article class="stat-tile accent-cyan">
+          <span class="stat-num" data-target="3" data-decimals="0">3</span>
+          <span class="stat-desc">Core Systems</span>
+        </article>
+        <article class="stat-tile accent-violet">
+          <span class="stat-num" data-target="4" data-decimals="0">4</span>
+          <span class="stat-desc">Certifications</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 01 / EDUCATION -->
+    <section class="content-section" id="education">
+      <p class="eyebrow">01 / EDUCATION</p>
+      <h2 class="section-title">Educational <span class="accent-gold">Background</span></h2>
+
+      <div class="exp-timeline" id="edu-timeline">
+        <div class="exp-track"><div class="exp-fill" id="edu-fill"></div></div>
+
+        <article class="timeline-item accent-gold">
+          <span class="timeline-node"></span>
+          <div>
+            <h3>B.E. Computer Science and Engineering</h3>
+            <p>PSR Engineering College</p>
+            <p>CGPA: 8.414</p>
+          </div>
+          <span class="duration-pill">Graduating 2027</span>
+        </article>
+
+        <article class="timeline-item accent-emerald">
+          <span class="timeline-node"></span>
+          <div>
+            <h3>HSC</h3>
+            <p>St.Joseph R.C.Higher Secondary School</p>
+            <p>Percentage: 78%</p>
+          </div>
+          <span class="duration-pill">2023</span>
+        </article>
+
+        <article class="timeline-item accent-violet">
+          <span class="timeline-node"></span>
+          <div>
+            <h3>SSLC</h3>
+            <p>Sivanthipatti Nadar Girls High School</p>
+            <p>Percentage: 80%</p>
+          </div>
+          <span class="duration-pill">2021</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / TECHNICAL SKILLS -->
+    <section class="content-section" id="skills">
+      <p class="eyebrow">02 / WHAT I WORK WITH</p>
+      <h2 class="section-title">Technical <span class="accent-cyan">Skills</span></h2>
+
+      <div class="skills-grid">
+        <div class="skill accent-gold">
+          <i class="fa-brands fa-html5"></i>
+          <div>
+            <h3>HTML &amp; CSS</h3>
+            <p>Responsive layouts, Flexbox/Grid &amp; animations</p>
+          </div>
+        </div>
+
+        <div class="skill accent-violet">
+          <i class="fa-brands fa-js"></i>
+          <div>
+            <h3>JavaScript</h3>
+            <p>ES6+, DOM interactivity &amp; client workflows</p>
+          </div>
+        </div>
+
+        <div class="skill accent-emerald">
+          <i class="fa-solid fa-database"></i>
+          <div>
+            <h3>MySQL</h3>
+            <p>Relational schemas, joins &amp; SQL queries</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / EXPERIENCE -->
+    <section class="content-section" id="experience">
+      <p class="eyebrow">03 / MY JOURNEY</p>
+      <h2 class="section-title">Internship <span class="accent-emerald">Experience</span></h2>
+
+      <div class="exp-timeline" id="exp-timeline">
+        <div class="exp-track"><div class="exp-fill" id="exp-fill"></div></div>
+
+        <article class="timeline-item accent-emerald">
+          <span class="timeline-node"></span>
+          <div>
+            <h3>Web Development Intern</h3>
+            <p>ILife Technologies, Trichy</p>
+          </div>
+          <span class="duration-pill">20 Days</span>
+        </article>
+
+        <article class="timeline-item accent-violet">
+          <span class="timeline-node"></span>
+          <div>
+            <h3>AI/ML Intern</h3>
+            <p>TARAS Solutions</p>
+          </div>
+          <span class="duration-pill">6 Months</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / PROJECTS -->
+    <section class="content-section" id="projects">
+      <p class="eyebrow">04 / SELECTED WORK</p>
+      <h2 class="section-title">My <span class="accent-gold">Projects</span></h2>
+
+      <div class="projects-grid">
+        <article class="project-card tilt-card accent-cyan">
+          <div class="card-top"><span class="card-index">01</span><i class="fa-solid fa-book-open-reader"></i></div>
+          <h3>Hybrid Book Recommendation System</h3>
+          <p>Recommends personalized books based on user preferences and reading patterns.<br />Simplifies catalog search, ratings, and book inventory management.</p>
+          <div class="chips"><span>React</span><span>Python</span><span>MySQL</span></div>
+        </article>
+
+        <article class="project-card tilt-card accent-emerald">
+          <div class="card-top"><span class="card-index">02</span><i class="fa-solid fa-hospital-user"></i></div>
+          <h3>Hospital Management System</h3>
+          <p>Streamlines patient records, doctor schedules, and appointment bookings.<br />Centralizes billing workflows for faster front-desk operations.</p>
+          <div class="chips"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div>
+        </article>
+
+        <article class="project-card tilt-card accent-gold">
+          <div class="card-top"><span class="card-index">03</span><i class="fa-solid fa-seedling"></i></div>
+          <h3>Direct Market Access Platform</h3>
+          <p>Connects farmers directly with buyers to eliminate middlemen.<br />Supports transparent pricing, live listings, and order tracking.</p>
+          <div class="chips"><span>Java</span><span>Firebase</span><span>MySQL</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 / CERTIFICATIONS -->
+    <section class="content-section" id="certifications">
+      <p class="eyebrow">05 / LEARNING</p>
+      <h2 class="section-title">Certifications</h2>
+
+      <div class="cert-grid">
+        <article class="cert-card accent-gold">
+          <div class="cert-badge"><i class="fa-solid fa-cloud"></i></div>
+          <div><h3>Oracle Cloud Infrastructure Foundations</h3><p>Oracle</p></div>
+        </article>
+
+        <article class="cert-card accent-violet">
+          <div class="cert-badge"><i class="fa-solid fa-brain"></i></div>
+          <div><h3>Artificial Intelligence &amp; Machine Learning</h3><p>Taras Solutions</p></div>
+        </article>
+
+        <article class="cert-card accent-emerald">
+          <div class="cert-badge"><i class="fa-solid fa-code"></i></div>
+          <div><h3>Web Development</h3><p>ILife Technologies</p></div>
+        </article>
+
+        <article class="cert-card accent-cyan">
+          <div class="cert-badge"><i class="fa-solid fa-award"></i></div>
+          <div><h3>Cloud Computing</h3><p>NPTEL</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section class="content-section" id="contact">
+      <p class="eyebrow">06 / CONNECT</p>
+      <h2 class="section-title">Get In <span class="accent-gold">Touch</span></h2>
+
+      <div class="cert-grid">
+        <a href="mailto:logisathiyaraj@gmail.com" class="cert-card accent-gold">
+          <div class="cert-badge"><i class="fa-solid fa-envelope"></i></div>
+          <div><h3>Email</h3><p>logisathiyaraj@gmail.com</p></div>
+        </a>
+
+        <a href="https://github.com/logisathiyaraj-lab" target="_blank" rel="noopener noreferrer" class="cert-card accent-emerald">
+          <div class="cert-badge"><i class="fa-brands fa-github"></i></div>
+          <div><h3>GitHub</h3><p>github.com</p></div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/logeshwarisathyaraj" target="_blank" rel="noopener noreferrer" class="cert-card accent-violet">
+          <div class="cert-badge"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div><h3>LinkedIn</h3><p>in/logeshwarisathyaraj</p></div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> Logeshwari S. Designed with passion.</p>
+      <a href="#about">Back to top &uarr;</a>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
