@@ -110,10 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
   gsap.utils.toArray('.content-section:not(.hero-section)').forEach((sec) => {
     const headerEls = sec.querySelectorAll('.eyebrow, .section-title');
     if (!headerEls.length) return;
-    gsap.from(headerEls, {
-      y: 22, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power2.out',
-      scrollTrigger: { trigger: sec, start: 'top 86%', once: true }
-    });
+    gsap.fromTo(
+      headerEls,
+      { y: 18, opacity: 0.35 },
+      {
+        y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: sec, start: 'top 92%', once: true }
+      }
+    );
   });
 
   // Stats count-up + stagger
@@ -162,10 +167,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   gsap.utils.toArray('.cert-grid').forEach((grid) => {
-    gsap.from(grid.querySelectorAll('.cert-card'), {
-      y: 24, opacity: 0, duration: 0.65, stagger: 0.1,
-      scrollTrigger: { trigger: grid, start: 'top 86%', once: true }
-    });
+    const cards = grid.querySelectorAll('.cert-card');
+    gsap.fromTo(
+      cards,
+      { y: 18, opacity: 0.35 },
+      {
+        y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: grid, start: 'top 95%', once: true }
+      }
+    );
+  });
+
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
   });
 
   // 3D Tilt + Spotlight glow on cards
