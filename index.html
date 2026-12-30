@@ -58,7 +58,7 @@
             Building thoughtful digital experiences from backend logic to pixel-accurate UI.
           </h2>
           <p class="section-lead">
-            I am pursuing my   B.E. in Computer Science and Engineering at <strong>PSR Engineering College</strong>
+            I am pursuing my B.E. in Computer Science and Engineering at <strong>PSR Engineering College</strong>
             (graduating 2027, CGPA <strong>8.414</strong>). My focus lies in bridging clean, responsive frontend
             interfaces with reliable backend services, machine learning workflows, and relational databases.
           </p>
@@ -100,19 +100,19 @@
 
       <div class="stats-strip">
         <article class="stat-tile accent-gold">
-          <span class="stat-num" data-target="8.414" data-decimals="3">8.414</span>
+          <span class="stat-num">8.414</span>
           <span class="stat-desc">CGPA</span>
         </article>
         <article class="stat-tile accent-emerald">
-          <span class="stat-num" data-target="2" data-decimals="0">2</span>
+          <span class="stat-num">2</span>
           <span class="stat-desc">Internships</span>
         </article>
         <article class="stat-tile accent-cyan">
-          <span class="stat-num" data-target="3" data-decimals="0">3</span>
+          <span class="stat-num">3</span>
           <span class="stat-desc">Core Systems</span>
         </article>
         <article class="stat-tile accent-violet">
-          <span class="stat-num" data-target="4" data-decimals="0">4</span>
+          <span class="stat-num">4</span>
           <span class="stat-desc">Certifications</span>
         </article>
       </div>
@@ -167,8 +167,16 @@
         <div class="skill accent-gold">
           <i class="fa-brands fa-html5"></i>
           <div>
-            <h3>HTML &amp; CSS</h3>
-            <p>Responsive layouts, Flexbox/Grid &amp; animations</p>
+            <h3>HTML</h3>
+            <p>Semantic markup, accessibility &amp; structured layouts</p>
+          </div>
+        </div>
+
+        <div class="skill accent-cyan">
+          <i class="fa-brands fa-css3-alt"></i>
+          <div>
+            <h3>CSS</h3>
+            <p>Flexbox, Grid, responsive design &amp; animations</p>
           </div>
         </div>
 
@@ -203,6 +211,7 @@
           <div>
             <h3>Web Development Intern</h3>
             <p>ILife Technologies, Trichy</p>
+            <p class="timeline-date">05/2026 – 06/2026</p>
           </div>
           <span class="duration-pill">20 Days</span>
         </article>
@@ -212,6 +221,7 @@
           <div>
             <h3>AI/ML Intern</h3>
             <p>TARAS Solutions</p>
+            <p class="timeline-date">01/2025 – 06/2025</p>
           </div>
           <span class="duration-pill">6 Months</span>
         </article>
@@ -255,22 +265,66 @@
       <div class="cert-grid">
         <article class="cert-card accent-gold">
           <div class="cert-badge"><i class="fa-solid fa-cloud"></i></div>
-          <div><h3>Oracle Cloud Infrastructure Foundations</h3><p>Oracle</p></div>
+          <div class="cert-body">
+            <h3>Oracle Cloud Infrastructure Foundations</h3>
+            <p>Oracle</p>
+            <button
+              type="button"
+              class="cert-view-btn"
+              data-title="Oracle Cloud Infrastructure Foundations"
+              data-cert="Oracle.jpeg"
+            >
+              <i class="fa-solid fa-eye"></i> View Certificate
+            </button>
+          </div>
         </article>
 
         <article class="cert-card accent-violet">
           <div class="cert-badge"><i class="fa-solid fa-brain"></i></div>
-          <div><h3>Artificial Intelligence &amp; Machine Learning</h3><p>Taras Solutions</p></div>
+          <div class="cert-body">
+            <h3>Artificial Intelligence &amp; Machine Learning</h3>
+            <p>Taras Solutions</p>
+            <button
+              type="button"
+              class="cert-view-btn"
+              data-title="Artificial Intelligence & Machine Learning"
+              data-cert="certificates/taras-aiml.jpg"
+            >
+              <i class="fa-solid fa-eye"></i> View Certificate
+            </button>
+          </div>
         </article>
 
         <article class="cert-card accent-emerald">
           <div class="cert-badge"><i class="fa-solid fa-code"></i></div>
-          <div><h3>Web Development</h3><p>ILife Technologies</p></div>
+          <div class="cert-body">
+            <h3>Web Development</h3>
+            <p>ILife Technologies</p>
+            <button
+              type="button"
+              class="cert-view-btn"
+              data-title="Web Development — ILife Technologies"
+              data-cert="ilife-certicate.jpeg"
+            >
+              <i class="fa-solid fa-eye"></i> View Certificate
+            </button>
+          </div>
         </article>
 
         <article class="cert-card accent-cyan">
           <div class="cert-badge"><i class="fa-solid fa-award"></i></div>
-          <div><h3>Cloud Computing</h3><p>NPTEL</p></div>
+          <div class="cert-body">
+            <h3>Cloud Computing</h3>
+            <p>NPTEL</p>
+            <button
+              type="button"
+              class="cert-view-btn"
+              data-title="Cloud Computing — NPTEL"
+              data-cert="NPTEL.jpeg"
+            >
+              <i class="fa-solid fa-eye"></i> View Certificate
+            </button>
+          </div>
         </article>
       </div>
     </section>
@@ -303,6 +357,25 @@
       <a href="#about">Back to top &uarr;</a>
     </footer>
   </main>
+
+  <!-- Certificate Viewer Modal -->
+  <div class="cert-modal" id="cert-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cert-modal-backdrop" id="cert-modal-backdrop"></div>
+    <div class="cert-modal-box">
+      <div class="cert-modal-header">
+        <h3 id="cert-modal-title">Certificate Preview</h3>
+        <button type="button" class="cert-modal-close" id="cert-modal-close" aria-label="Close certificate preview">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cert-modal-body" id="cert-modal-body"></div>
+      <div class="cert-modal-footer">
+        <a id="cert-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

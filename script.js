@@ -121,23 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   });
 
-  // Stats count-up + stagger
+  // Stats tiles entrance (static values, no count-up)
   gsap.from('.stat-tile', {
     y: 24, opacity: 0, duration: 0.6, stagger: 0.09, ease: 'power2.out',
     scrollTrigger: { trigger: '.stats-strip', start: 'top 88%', once: true }
-  });
-
-  document.querySelectorAll('.stat-num[data-target]').forEach((el) => {
-    const target = parseFloat(el.dataset.target);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const obj = { val: 0 };
-    gsap.to(obj, {
-      val: target, duration: 1.4, ease: 'power2.out',
-      scrollTrigger: { trigger: '.stats-strip', start: 'top 88%', once: true },
-      onUpdate: () => {
-        el.textContent = decimals > 0 ? obj.val.toFixed(decimals) : Math.round(obj.val);
-      }
-    });
   });
 
   // Timelines scrub fill + items
@@ -181,6 +168,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('load', () => {
     ScrollTrigger.refresh();
+  });
+
+  // Certificate Viewer Modal
+  const certModal = document.getElementById('cert-modal');
+  const certModalTitle = document.getElementById('cert-modal-title');
+  const certModalBody = document.getElementById('cert-modal-body');
+  const certModalExternal = document.getElementById('cert-modal-external');
+  const certModalClose = document.getElementById('cert-modal-close');
+  const certModalBackdrop = document.getElementById('cert-modal-backdrop');
+
+  const closeCertModal = () => {
+    if (!certModal) return;
+    certModal.classList.remove('open');
+    certModal.setAttribute('aria-hidden', 'true');
+    if (certModalBody) certModalBody.innerHTML = '';
+  };
+
+  document.querySelectorAll('.cert-view-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const title = btn.dataset.title || 'Certificate Preview';
+      const url = btn.dataset.cert || '';
+      if (!certModal || !certModalBody) return;
+
+      if (certModalTitle) certModalTitle.textContent = title;
+      if (certModalExternal) certModalExternal.href = url || '#';
+
+      const isPdf = url.toLowerCase().endsWith('.pdf');
+      certModalBody.innerHTML = isPdf
+        ? `<iframe src="${url}" title="${title}"></iframe>`
+        : `<img src="${url}" alt="${title}" onerror="this.outerHTML='<p style=\\'color:#9aa4b8;text-align:center;\\'>Certificate file not uploaded yet.<br/>Add your file to <code>${url}</code> or paste a Drive/URL link in <code>data-cert</code>.</p>';" />`;
+
+      certModal.classList.add('open');
+      certModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  if (certModalClose) certModalClose.addEventListener('click', closeCertModal);
+  if (certModalBackdrop) certModalBackdrop.addEventListener('click', closeCertModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCertModal();
   });
 
   // 3D Tilt + Spotlight glow on cards
